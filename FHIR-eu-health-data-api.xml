@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<specification xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ballotUrl="http://hl7.eu/fhir/health-data-api/1.0.0-ballot" ciUrl="https://build.fhir.org/ig/euridice-org/eu-health-data-api" defaultVersion="1.0.0-ballot" defaultWorkgroup="eu" gitUrl="https://github.com/HL7-eu/health-data-api" url="http://hl7.eu/fhir/health-data-api">
-<version code="current" url="https://build.fhir.org/ig/euridice-org/eu-health-data-api"/>
+<specification xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ballotUrl="http://hl7.eu/fhir/health-data-api/1.0.0-ballot" ciUrl="https://build.fhir.org/ig/euridice-org/eu-health-data-api/" defaultVersion="1.0.0-ballot" defaultWorkgroup="eu" gitUrl="https://github.com/HL7-eu/health-data-api" url="http://hl7.eu/fhir/health-data-api">
+<version code="current" url="https://build.fhir.org/ig/euridice-org/eu-health-data-api/"/>
 <version code="1.0.0-ballot" url="http://hl7.eu/fhir/health-data-api/1.0.0-ballot"/>
 <artifactPageExtension value="-definitions"/>
 <artifactPageExtension value="-examples"/>
@@ -9,6 +9,8 @@
 <artifact id="ActorDefinition/document-access-provider-actor-eu-api" key="ActorDefinition-EEHRxF-DocumentAccessProvider-Actor" name="EEHRxF Document Access Provider"/>
 <artifact id="CapabilityStatement/document-access-provider-submission-option-eu-api" key="CapabilityStatement-EEHRxF-DocumentAccessProvider-SubmissionOption" name="EEHRxF Document Access Provider - Document Submission Option"/>
 <artifact id="CapabilityStatement/document-access-provider-eu-api" key="CapabilityStatement-EEHRxF-DocumentAccessProvider" name="EEHRxF Document Access Provider CapabilityStatement"/>
+<artifact id="ConceptMap/document-category-hierarchy-eu-api" key="ConceptMap-document-category-hierarchy-eu-api" name="EEHRxF Document Category Hierarchy ConceptMap"/>
+<artifact id="ValueSet/document-category-eu-api" key="ValueSet-document-category-eu-api" name="EEHRxF Document Category ValueSet"/>
 <artifact id="ActorDefinition/document-consumer-actor-eu-api" key="ActorDefinition-EEHRxF-DocumentConsumer-Actor" name="EEHRxF Document Consumer"/>
 <artifact id="CapabilityStatement/document-consumer-eu-api" key="CapabilityStatement-EEHRxF-DocumentConsumer" name="EEHRxF Document Consumer CapabilityStatement"/>
 <artifact id="CodeSystem/document-priority-category-eu-api" key="CodeSystem-eehrxf-document-priority-category-cs" name="EEHRxF Document Priority Category CodeSystem"/>
@@ -27,6 +29,7 @@
 <artifact id="CapabilityStatement/resource-access-provider-eu-api" key="CapabilityStatement-EEHRxF-ResourceAccessProvider" name="EEHRxF Resource Access Provider CapabilityStatement"/>
 <artifact id="ActorDefinition/resource-consumer-actor-eu-api" key="ActorDefinition-EEHRxF-ResourceConsumer-Actor" name="EEHRxF Resource Consumer"/>
 <artifact id="CapabilityStatement/resource-consumer-eu-api" key="CapabilityStatement-EEHRxF-ResourceConsumer" name="EEHRxF Resource Consumer CapabilityStatement"/>
+<artifact id="CodeSystem/document-category-temp-eu-api" key="CodeSystem-document-category-temp-eu-api" name="EEHRxF Temporary Document Category CodeSystem"/>
 <artifact id="ValueSet/eu-api-authorization-security-service" key="ValueSet-eu-api-authorization-security-service" name="EU Health Data API Authorization Security Service ValueSet"/>
 <artifact id="StructureDefinition/eu-api-deployment-capabilitystatement" key="StructureDefinition-eu-api-deployment-capabilitystatement" name="EU Health Data API Deployment CapabilityStatement"/>
 <artifact id="DocumentReference/example-documentreference-eps" key="DocumentReference-ExampleDocumentReferenceEPS" name="Example - European Patient Summary DocumentReference"/>

@@ -6,17 +6,9 @@
 
 ### Design choices and open points
 
-The LOINC parts of type `Document.Kind` do not cover all the categories this IG needs. This map uses:
+The value set and this map use only LOINC parts of type `COMPONENT`, at both the first (parent) and the second (child) level. Where no suitable `COMPONENT` part exists for a category, a temporary code is used. The gaps are to be raised with LOINC, so that the temporary codes can be replaced by LOINC parts.
 
-- parts of type `Document.Kind` for the first (parent) level;
-- parts of type `COMPONENT` for the second (child) level.
-
-This is one possible approach, and other approaches should be discussed. The approach under consideration is:
-
-- to use LOINC parts of type `COMPONENT` wherever one is available for a category;
-- meanwhile, to work with LOINC to fill the gaps, so that the temporary codes can be replaced by LOINC parts.
-
-Feedback is welcome on this approach.
+This is one possible approach, and other approaches should be discussed. Feedback is welcome on this approach.
 
 ### Concepts to be requested from LOINC
 
@@ -27,19 +19,9 @@ No LOINC part has been identified for the concepts below. They are to be request
 | `Imaging-Report` | Imaging report | LP183761-8 "Report" | Report describing the results and interpretation of an imaging study. |
 | `Dispensation` | Dispensation | None (first level) | Information on the supply of a medicinal product to a person. LP72929-0 "Medication dispensed" is narrower and is used in this map as its child. |
 
-### LOINC parts that could replace the temporary codes
+### Notes
 
-The table below lists, for each of the other temporary codes, the existing LOINC parts that could be used instead. The displays come from LOINC 2.83. The part types still need to be checked against the LOINC Document Ontology.
-
-| Temporary code | Candidate LOINC part(s) | Remarks |
-|---|---|---|
-| `Imaging-Study` | LP74392-9 "Imaging study" | Check the part type and whether the meaning matches a document category. |
-| `Summary` | LP182278-4 "Summary"; LP73428-2 "Summary note" | Check whether either part can be used as a first-level category. |
-| `Plan` | LP175754-3 "Plan"; LP157909-5 "Plan of care note" | In LOINC, LP175754-3 sits under LP64606-4 "Evaluation and management note". Check whether it is suitable as a first-level category. |
-
-### Consistent approach: LOINC parts of type COMPONENT only
-
-The table below shows which LOINC parts of type `COMPONENT` could be used for each category if only parts of that type are used, at both levels. Unless the remarks say otherwise, each part listed is used as the `COMPONENT` of at least one LOINC code (LOINC 2.83); the third column gives an example.
+The table below shows the LOINC part of type `COMPONENT` used for each category, at both levels. Unless the remarks say otherwise, each part listed is used as the `COMPONENT` of at least one LOINC code (LOINC 2.83); the third column gives an example.
 
 | Category | COMPONENT part | Example LOINC code using it | Remarks |
 |---|---|---|---|
@@ -55,7 +37,7 @@ The table below shows which LOINC parts of type `COMPONENT` could be used for ea
 | 5. Summary | LP182278-4 "Summary" | None | **Potential issue:** LP182278-4 is not the COMPONENT of any LOINC code. LP73428-2 "Summary note" is the COMPONENT of several summary note codes, for example 61143-4 "Nurse Summary Note", and could be used instead (to be checked). |
 | 5.1 Patient summary | LP101599-1 "Patient summary" | 60591-5 "Patient summary Document" | |
 | 5.2 Immunization summary | LP220292-9 "Immunization summary report" | 82593-5 "Immunization summary report" | |
-| 6. Plan | LP175754-3 "Plan" | None | **Potential issue:** LP175754-3 is not the COMPONENT of any LOINC code. LP181119-1 "Action plan" is a Document.Kind part. Gap to be raised with LOINC. |
+| 6. Plan | LP175754-3 "Plan" | None | **Potential issue:** LP175754-3 is not the COMPONENT of any LOINC code. In LOINC, LP175754-3 sits under LP64606-4 "Evaluation and management note". LP181119-1 "Action plan" is a Document.Kind part. Gap to be raised with LOINC. |
 | 6.1 Care plan | LP116196-9 "Care plan" | None | **Potential issue:** LP116196-9 is not the COMPONENT of any LOINC code. LP157909-5 "Plan of care note" is the COMPONENT of 18776-5 "Plan of care note" and of many other plan of care note codes, and could be used instead. |
 | 7. Administrative note | LP73899-4 "Administrative note" | 51851-4 "Administrative note" | |
 | 7.1 Consent | LP100037-3 "Consent" | 59284-0 "Consent Document" | |

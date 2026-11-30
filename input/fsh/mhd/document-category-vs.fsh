@@ -14,10 +14,7 @@ Temporary CodeSystem for document categories not (yet) covered by LOINC Document
 * ^experimental = false
 * ^caseSensitive = true
 * #Imaging-Report "Imaging report" "Report describing the results and interpretation of an imaging study."
-* #Imaging-Study "Imaging study" "Set of images and related data acquired during an imaging procedure."
 * #Dispensation "Dispensation" "Information on the supply of a medicinal product to a person."
-* #Summary "Summary" "Document summarizing relevant health information about a person."
-* #Plan "Plan" "Document describing planned care or activities for a person."
 
 
 // =============================================================================
@@ -37,15 +34,15 @@ Description: "Document category codes based on LOINC Document Ontology parts (LP
 * $loinc#LP74123-8 "Laboratory report"
 * $loinc#LP72467-1 "Discharge summary note"
 * DocumentCategoryTempEuApiCS#Imaging-Report "Imaging report"
-* DocumentCategoryTempEuApiCS#Imaging-Study "Imaging study"
+* $loinc#LP74392-9 "Imaging study"
 * $loinc#LP116219-9 "Prescription"
 * $loinc#LP97830-1 "Prescription for medication"
 * DocumentCategoryTempEuApiCS#Dispensation "Dispensation"
 * $loinc#LP72929-0 "Medication dispensed"
-* DocumentCategoryTempEuApiCS#Summary "Summary"
+* $loinc#LP182278-4 "Summary"
 * $loinc#LP101599-1 "Patient summary"
 * $loinc#LP220292-9 "Immunization summary report"
-* DocumentCategoryTempEuApiCS#Plan "Plan"
+* $loinc#LP175754-3 "Plan"
 * $loinc#LP116196-9 "Care plan"
 * $loinc#LP73899-4 "Administrative note"
 * $loinc#LP100037-3 "Consent"
@@ -100,6 +97,19 @@ Usage: #definition
 * group[=].element[=].target[+].code = #LP149091-3
 * group[=].element[=].target[=].display = "Certificate"
 * group[=].element[=].target[=].equivalence = #specializes
+* group[=].element[+].code = #LP182278-4
+* group[=].element[=].display = "Summary"
+* group[=].element[=].target[+].code = #LP101599-1
+* group[=].element[=].target[=].display = "Patient summary"
+* group[=].element[=].target[=].equivalence = #specializes
+* group[=].element[=].target[+].code = #LP220292-9
+* group[=].element[=].target[=].display = "Immunization summary report"
+* group[=].element[=].target[=].equivalence = #specializes
+* group[=].element[+].code = #LP175754-3
+* group[=].element[=].display = "Plan"
+* group[=].element[=].target[+].code = #LP116196-9
+* group[=].element[=].target[=].display = "Care plan"
+* group[=].element[=].target[=].equivalence = #specializes
 * group[+].source = $loinc
 * group[=].target = Canonical(DocumentCategoryTempEuApiCS)
 * group[=].element[+].code = #LP183761-8
@@ -114,17 +124,4 @@ Usage: #definition
 * group[=].element[=].display = "Dispensation"
 * group[=].element[=].target[+].code = #LP72929-0
 * group[=].element[=].target[=].display = "Medication dispensed"
-* group[=].element[=].target[=].equivalence = #specializes
-* group[=].element[+].code = #Summary
-* group[=].element[=].display = "Summary"
-* group[=].element[=].target[+].code = #LP101599-1
-* group[=].element[=].target[=].display = "Patient summary"
-* group[=].element[=].target[=].equivalence = #specializes
-* group[=].element[=].target[+].code = #LP220292-9
-* group[=].element[=].target[=].display = "Immunization summary report"
-* group[=].element[=].target[=].equivalence = #specializes
-* group[=].element[+].code = #Plan
-* group[=].element[=].display = "Plan"
-* group[=].element[=].target[+].code = #LP116196-9
-* group[=].element[=].target[=].display = "Care plan"
 * group[=].element[=].target[=].equivalence = #specializes
