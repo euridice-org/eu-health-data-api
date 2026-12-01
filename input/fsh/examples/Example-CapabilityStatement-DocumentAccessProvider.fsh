@@ -1,23 +1,22 @@
 // Example CapabilityStatement showing a realistic Document Access Provider deployment
-// that declares actor conformance and priority category support
+// that declares actor conformance
 
 Instance: example-capabilitystatement-document-access-provider
 InstanceOf: CapabilityStatement
-Title: "Example: Document Access Provider Supporting EPS and Laboratory"
+Title: "Example: Document Access Provider"
 Usage: #example
 Description: """
-**Example** CapabilityStatement for a Document Access Provider that supports
-European Patient Summaries and Laboratory Reports.
+**Example** CapabilityStatement for a Document Access Provider.
 
-Shows how a deployment declares actor conformance via `instantiates` and
-content IG support via `implementationGuide`. This concrete deployment selects
-SMART Backend Services and therefore advertises only `SMART-on-FHIR`.
+Shows how a deployment declares actor conformance via `instantiates`. This
+concrete deployment selects SMART Backend Services and therefore advertises
+only `SMART-on-FHIR`.
 
 See [Capability Discovery](capability-discovery.html) for guidance.
 """
 
-* name = "ExampleDocumentAccessProviderEPSLab"
-* title = "Example: Document Access Provider Supporting EPS and Laboratory"
+* name = "ExampleDocumentAccessProvider"
+* title = "Example: Document Access Provider"
 * status = #draft
 * experimental = true
 * date = "2026-03-10"
@@ -31,13 +30,6 @@ See [Capability Discovery](capability-discovery.html) for guidance.
 
 // Actor conformance — this server implements the EEHRxF Document Access Provider
 * instantiates[+] = Canonical(document-access-provider-eu-api)
-// NOTE: instantiates was considered for priority category support, but requires
-// each content IG to publish a CapabilityStatement — none currently do.
-// implementationGuide needs only the IG canonical URL.
-
-// Content IG support — declares which priority categories this server can produce
-* implementationGuide[+] = "http://hl7.eu/fhir/eps"
-* implementationGuide[+] = "http://hl7.eu/fhir/laboratory"
 
 * rest[+].mode = #server
 * rest[=].documentation = """
@@ -69,6 +61,14 @@ DocumentReference resources without a required return profile.
 * rest[=].resource[=].interaction[+].code = #search-type
 
 * insert DocumentReferenceProviderSearchParameters
+
+// ============================================================================
+// Binary — ITI-68 Retrieve Document
+// ============================================================================
+* rest[=].resource[+].type = #Binary
+* rest[=].resource[=].documentation = "Document content retrieved via ITI-68."
+
+* rest[=].resource[=].interaction[+].code = #read
 
 // ============================================================================
 // Patient — advertise EU Core Patient profile

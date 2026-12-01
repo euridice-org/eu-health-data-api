@@ -34,15 +34,15 @@ A patient visits a care provider, but his data is in another system. The current
 
 ### Step-by-Step Flow
 
-#### Step 1: Discover Capabilities
+#### Step 1: Discover Capabilities (optional)
 
-Document Consumer inspects the Document Access Provider's capabilities via [Capability Discovery](capability-discovery.html).
+This step is often done out of band. Document Consumer inspects the Document Access Provider's capabilities via [Capability Discovery](capability-discovery.html).
 
 ```
 GET https://provider.example.org/fhir/metadata
 ```
 
-The CapabilityStatement confirms support for IHE MHD document exchange, PDQm patient search, and European Patient Summary priority category.
+The CapabilityStatement's `instantiates` lists the [Document Access Provider](CapabilityStatement-document-access-provider-eu-api.html) CapabilityStatement.
 
 #### Step 2: Obtain Access Token
 
