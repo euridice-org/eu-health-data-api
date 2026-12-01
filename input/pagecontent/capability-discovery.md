@@ -62,7 +62,7 @@ Servers SHALL list the CapabilityStatements in this IG that they conform to in `
 
 Consumers inspect `instantiates` to determine which actor roles and exchange patterns a server supports.
 
-Servers MAY also instantiate universal-realm CapabilityStatements, such as the [IPA Server](https://hl7.org/fhir/uv/ipa/CapabilityStatement-ipa-server.html) or the IHE MHD and PDQm actors. This IG defines an EU CapabilityStatement only where the EU actor adds requirements.
+Servers MAY also instantiate universal-realm CapabilityStatements, such as the [IPA Server](https://hl7.org/fhir/uv/ipa/CapabilityStatement-ipa-server.html) or the IHE MHD and PDQm actors.
 
 ### Profile Declarations
 
