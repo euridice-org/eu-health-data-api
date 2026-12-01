@@ -4,18 +4,18 @@ Systems discover capabilities via FHIR CapabilityStatement (`GET /metadata`). Co
 
 ### Transaction
 
-Capability discovery uses the standard FHIR capabilities interaction:
+Capability discovery uses the standard FHIR [capabilities interaction](https://hl7.org/fhir/R4/http.html#capabilities):
 
 ```
 GET [base]/metadata
 ```
 
-The server returns a CapabilityStatement resource that declares:
-- Supported FHIR version
-- Supported resource types and profiles
-- Supported interactions (read, search, create, etc.)
-- Supported search parameters
-- Actor conformance and priority category support (see below)
+In this IG, the CapabilityStatement declares:
+- Actor conformance, in `instantiates` (see [Actor Conformance](#actor-conformance-via-instantiates))
+- Authorization, in the security service coding (see [Authorization Discovery](#authorization-discovery))
+- Supported resources, interactions, search parameters and profiles, in `rest.resource` and `supportedProfile`, as in core FHIR
+
+Which content IGs or priority categories a system supports is agreed out of band; it is not declared in the CapabilityStatement. For resource access, the CapabilityStatement follows [IPA](https://hl7.org/fhir/uv/ipa/): resource types, interactions and search parameters.
 
 ### Authorization Discovery
 
@@ -53,7 +53,7 @@ A system may implement one or both.
 
 ### Actor Conformance via `instantiates`
 
-Servers declare actor conformance using `CapabilityStatement.instantiates`, referencing the normative CapabilityStatements in this IG:
+Servers SHALL list the CapabilityStatements in this IG that they conform to in `CapabilityStatement.instantiates`:
 
 - [Document Access Provider](CapabilityStatement-document-access-provider-eu-api.html)
 - [Document Access Provider — Document Submission Option](CapabilityStatement-document-access-provider-submission-option-eu-api.html)
@@ -62,18 +62,7 @@ Servers declare actor conformance using `CapabilityStatement.instantiates`, refe
 
 Consumers inspect `instantiates` to determine which actor roles and exchange patterns a server supports.
 
-### Priority Category Support
-
-The EHDS ANNEX II priority categories are:
-
-- European Patient Summary (EPS)
-- Medication Prescription & Dispense (MPD)
-- Laboratory Results
-- Hospital Discharge Reports (HDR)
-- Imaging Reports
-- Imaging Manifests
-
-Servers declare which priority categories they support by listing content IG canonical URLs in `CapabilityStatement.implementationGuide`. Consumers inspect `implementationGuide` to discover supported categories, then query by `DocumentReference.type` (LOINC) for specific document types. See [Document Exchange](document-exchange.html) for the type codes per priority category.
+Servers MAY also instantiate universal-realm CapabilityStatements, such as the [IPA Server](https://hl7.org/fhir/uv/ipa/CapabilityStatement-ipa-server.html) or the IHE MHD and PDQm actors. This IG defines an EU CapabilityStatement only where the EU actor adds requirements.
 
 ### Profile Declarations
 
@@ -91,14 +80,14 @@ sequenceDiagram
     Consumer ->> Provider: GET [base]/metadata
     Provider -->> Consumer: CapabilityStatement
 
-    Note over Consumer: Consumer inspects:<br/>- instantiates (actor conformance)<br/>- implementationGuide (content IGs)<br/>- rest.resource.supportedProfile (profiles)<br/>- rest.resource (supported resources)
+    Note over Consumer: Consumer inspects:<br/>- instantiates (actor conformance)<br/>- rest.security (authorization)<br/>- rest.resource (resources, interactions,<br/>search parameters, profiles)
 ```
 
   {% include figure-caption.html caption="Capability discovery flow" %}
 
-### Example: Server Supporting Multiple Priority Categories
+### Example: Document Access Provider
 
-See the [example CapabilityStatement](CapabilityStatement-example-capabilitystatement-document-access-provider.html) for a Document Access Provider serving Patient Summaries and Laboratory Reports.
+See the [example CapabilityStatement](CapabilityStatement-example-capabilitystatement-document-access-provider.html) for a Document Access Provider.
 
 The key elements a consumer looks for:
 
@@ -106,10 +95,6 @@ The key elements a consumer looks for:
 {
   "instantiates": [
     "...CapabilityStatement/document-access-provider-eu-api"
-  ],
-  "implementationGuide": [
-    "http://hl7.eu/fhir/eps",
-    "http://hl7.eu/fhir/laboratory"
   ],
   "rest": [{
     "resource": [{
