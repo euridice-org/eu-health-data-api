@@ -130,6 +130,8 @@ pages:
       title: EHR System Composition Patterns
     logging-audit-considerations.md:
       title: Logging and Audit Considerations (Informative)
+    testing.md:
+      title: Testing (Informative)
   artifacts-overview.md:
     title: Artifacts Overview
   about.md:
@@ -205,6 +207,7 @@ menu:
     Provider-Internal Exchange: usecase-provider-internal-exchange.html
     EHR System Composition Patterns: ehr-system-composition.html
     Logging and Audit Considerations (Informative): logging-audit-considerations.html
+    Testing (Informative): testing.html
   Artifacts:
     Overview: artifacts-overview.html
     All Artifacts: artifacts.html
