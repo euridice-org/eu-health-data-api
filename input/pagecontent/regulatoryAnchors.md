@@ -34,7 +34,7 @@ This table describes the bridge between the regulation text and precise and impl
 {: .grid}
 
 
-Legal authority flows from left to right on this diagram. Self-testing of an EHR system in the EHDS Digital Testing Environment is best enabled by the right-most technical specification layer.
+Legal authority flows from left to right on this diagram. Self-testing of an EHR system in the EHDS Digital Testing Environment is best enabled by the right-most technical specification layer ([Article 40](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500327#art_40)). See [Testing](testing.html).
 
 ### Scope of This IG
 
