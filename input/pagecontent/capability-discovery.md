@@ -62,7 +62,7 @@ Servers SHALL list the CapabilityStatements in this IG that they conform to in `
 
 Consumers inspect `instantiates` to determine which actor roles and exchange patterns a server supports.
 
-Servers MAY also instantiate universal-realm CapabilityStatements, such as the [IPA Server](https://hl7.org/fhir/uv/ipa/CapabilityStatement-ipa-server.html) or the IHE MHD and PDQm actors.
+These CapabilityStatements describe the actors this IG defines, not content models: support for content IGs is agreed out of band, so a server does not need a CapabilityStatement per content IG. A server can also list other CapabilityStatements it conforms to, such as the [IPA Server](https://hl7.org/fhir/uv/ipa/CapabilityStatement-ipa-server.html).
 
 ### Profile Declarations
 
