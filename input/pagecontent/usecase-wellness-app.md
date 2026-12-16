@@ -87,7 +87,7 @@ provide the protocol-specific conformance details.
 
 The [Patient-Provided Data](patient-provided-data.html) page illustrates how existing actors and transactions can support [EHDS Article 5](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500327#art_5). For example, the wellness application or its linked health data access service can act as a [Document Publisher](actors.html#document-publisher) using ITI-105, with a receiving system implementing the [Document Submission Option](actors.html#document-submission-option). A service holding patient-provided data can also expose it through existing document query/retrieval or resource query capabilities. These are informative examples, not a mandatory transport path.
 
-See [Distinguishing Patient-Provided Documents](patient-provided-data.html#distinguishing-patient-provided-documents) for how patient- or representative-inserted information can be labeled, and [Regulatory Anchors — Article 5](regulatoryAnchors.html#article-5-insert) for the regulatory context.
+See [Distinguishing Patient-Inserted Information](patient-provided-data.html#distinguishing-patient-provided-documents) for how patient- or representative-inserted information can be labeled, and [Regulatory Anchors — Article 5](regulatoryAnchors.html#article-5-insert) for the regulatory context.
 
 Per [Art. 48(2)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500327#art_48), interoperability does not entail automatic sharing. The patient's consent and choice of data categories and circumstances, representative authority where relevant, and application linking are established through the applicable application, access-service, and Member State arrangements before exchange.
 

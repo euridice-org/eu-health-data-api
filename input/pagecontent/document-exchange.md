@@ -250,6 +250,7 @@ This IG specifies ITI-105 as the publication mechanism for Document Publishers t
 Member states or local deployments MAY additionally support:
 
 - **[ITI-65 Provide Document Bundle](https://profiles.ihe.net/ITI/MHD/ITI-65.html)**: For XDS-centric ecosystems requiring explicit SubmissionSet metadata or multi-document submission.
+  - For [patient-inserted information](patient-provided-data.html#distinguishing-patient-provided-documents), the recipient MAY check that the SubmissionSet (`List.source`) is consistent with the patient-inserted security label.
 - **[ITI-106 Generate Metadata](https://profiles.ihe.net/ITI/MHD/ITI-106.html)**: For structured document publishers wanting server-generated DocumentReference.
 
 These are not required for conformance to the actors within the scope of this implementation guide.
