@@ -34,7 +34,7 @@ This table describes the bridge between the regulation text and precise and impl
 {: .grid}
 
 
-Legal authority flows from left to right on this diagram. Self-testing of an EHR system in the EHDS Digital Testing Environment is best enabled by the right-most technical specification layer.
+Legal authority flows from left to right on this diagram. Self-testing of an EHR system in the EHDS Digital Testing Environment is best enabled by the right-most technical specification layer; see [EHDS Article 40: Digital Testing Environment](#article-40-testing).
 
 ### Scope of This IG
 
@@ -107,6 +107,14 @@ Systems that need to accept documents pushed from Publishers (e.g., national inf
 The article says data is inserted "through electronic health data access services or applications linked to those services"; see [Health Data Access Service](usecase-health-data-portal.html) and [Wellness Application](usecase-wellness-app.html) pages. The regulation is unclear about which system "the EHR of those natural persons" refers to: a national or regional EHR, a healthcare provider's EHR, or another system. It also does not define information models for the inserted information. This IG's guidance assumes priority category documents, such as those the person downloaded under [Article 3(2)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500327#art_3), and leaves models for patient-authored content out of scope. Member States are responsible for deciding how the right is met, including how the person and any representative are authenticated and authorized.
 
 This IG provides informative guidance on how existing actors and transactions can support this use case: [Patient-Provided Data (Article 5)](patient-provided-data.html).
+
+---
+
+### EHDS Article 40: Digital Testing Environment {#article-40-testing}
+
+[Article 40](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500327#art_40) requires the Commission and Member States to provide digital testing environments for assessing the harmonised software components of EHR systems. Manufacturers use them before placing an EHR system on the market.
+
+This IG supports testing of the exchange requirements it models: an EHR system can prove that it responds to the queries it claims to support. For example, a digital testing environment can check that a Document Access Provider returns a patient's Patient Summary for an ITI-67 query, and returns the document itself with ITI-68. The actor CapabilityStatements state what each system claims; see [Testing](testing.html) for how those claims become test scenarios.
 
 ---
 
