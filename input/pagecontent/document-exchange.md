@@ -239,6 +239,10 @@ The server validates, extracts, and persists the document, returning the created
 
 > **Document content:** Per MHD ITI-105, the server extracts the document from `attachment.data` and persists it so that consumers can retrieve it via `attachment.url`. This IG requires that servers SHALL return FHIR Documents as native FHIR Document Bundles — not wrapped in Binary. The `attachment.url` format is unconstrained; servers host documents at any endpoint they choose.
 
+#### Patient-Provided Documents (Article 5) {#patient-provided-documents}
+
+The [Patient-Provided Data](patient-provided-data.html) page gives informative examples of how existing actors and transactions can support the [EHDS Article 5](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500327#art_5) use case. ITI-105 publication through a Document Publisher and the [Document Submission Option](#document-submission-option) is one path; existing query and retrieval capabilities can also expose patient-provided data.
+
 #### Other Publication Transactions
 
 This IG specifies ITI-105 as the publication mechanism for Document Publishers that submit to external Access Providers. ITI-105 gives publishers a single publication pattern for content conforming to EHDS priority category content profiles. The Document Access Provider handles persistence on ingest, so consumers retrieve documents in their native format via ITI-67/ITI-68.
@@ -246,6 +250,7 @@ This IG specifies ITI-105 as the publication mechanism for Document Publishers t
 Member states or local deployments MAY additionally support:
 
 - **[ITI-65 Provide Document Bundle](https://profiles.ihe.net/ITI/MHD/ITI-65.html)**: For XDS-centric ecosystems requiring explicit SubmissionSet metadata or multi-document submission.
+  - For [patient-inserted information](patient-provided-data.html#distinguishing-patient-provided-documents), the recipient MAY check that the SubmissionSet (`List.source`) is consistent with the patient-inserted security label.
 - **[ITI-106 Generate Metadata](https://profiles.ihe.net/ITI/MHD/ITI-106.html)**: For structured document publishers wanting server-generated DocumentReference.
 
 These are not required for conformance to the actors within the scope of this implementation guide.
